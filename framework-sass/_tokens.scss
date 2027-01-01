@@ -87,3 +87,10 @@ $tokens: (
   'radius': $radii,
   'duration': $durations,
 );
+
+// Width where each layout starts. Below 'tablet', it is the phone layout.
+// Not in $tokens: a media query cannot read a CSS variable.
+$breakpoints: (
+  'tablet': 768px,
+  'desktop': 1200px,
+);

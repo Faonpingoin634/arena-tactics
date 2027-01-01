@@ -1,6 +1,7 @@
 // Demo page: it is only used to see the tokens on screen.
 @use '../tokens' as t;
 @use '../functions' as f;
+@use '../mixins' as m;
 @use '../css-variables';
 
 body {
@@ -57,6 +58,43 @@ body {
 
 // Durations are visible when the mouse is over the block.
 @each $name, $value in t.$durations {
-  .demo-duration-#{$name}::before { transition: background f.get-token('duration', $name); }
+  .demo-duration-#{$name}::before { @include m.transition($name, background); }
   .demo-duration-#{$name}:hover::before { background: f.get-color('accent'); }
+}
+
+// Shows the name of the current layout.
+.demo-breakpoint::after {
+  content: 'phone';
+
+  @include m.from('tablet') { content: 'tablet'; }
+  @include m.from('desktop') { content: 'desktop'; }
+}
+
+.demo-surface {
+  @include m.surface;
+  padding: f.get-spacing('3');
+
+  // Less space on a phone.
+  @include m.below('tablet') { padding: f.get-spacing('2'); }
+}
+
+.demo-surface--raised {
+  @include m.surface('raised');
+}
+
+.demo-button {
+  @include m.focus-ring;
+  @include m.transition('fast', background-color);
+  padding: f.get-spacing('2') f.get-spacing('3');
+  border: 0;
+  border-radius: f.get-token('radius', 'small');
+  background-color: f.get-color('accent');
+  color: f.get-color('text-on-accent');
+  font: inherit;
+
+  &:hover { background-color: f.get-color('light-blue'); }
+}
+
+.demo-hidden {
+  @include m.visually-hidden;
 }
