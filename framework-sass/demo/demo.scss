@@ -1,61 +1,62 @@
 // Demo page: it is only used to see the tokens on screen.
-@use 'sass:map';
 @use '../tokens' as t;
+@use '../functions' as f;
+@use '../css-variables';
 
 body {
   margin: 0;
-  padding: map.get(t.$spacings, '5');
-  background: map.get(t.$colors, 'background');
-  color: map.get(t.$colors, 'text');
-  font-family: map.get(t.$fonts, 'body');
-  line-height: map.get(t.$line-heights, 'normal');
+  padding: f.get-spacing('5');
+  background: f.get-color('background');
+  color: f.get-color('text');
+  font-family: f.get-token('font', 'body');
+  line-height: f.get-token('line-height', 'normal');
 }
 
 .demo-list {
   display: flex;
   flex-wrap: wrap;
-  gap: map.get(t.$spacings, '4');
+  gap: f.get-spacing('4');
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .demo-block {
-  width: 9rem;
+  width: f.px-to-rem(144px);
 
   &::before {
     content: '';
     display: block;
-    height: 4rem;
-    margin-bottom: map.get(t.$spacings, '2');
-    border: 1px solid map.get(t.$colors, 'field-border');
-    background: map.get(t.$colors, 'raised');
+    height: f.px-to-rem(64px);
+    margin-bottom: f.get-spacing('2');
+    border: 1px solid f.get-color('field-border');
+    background: f.get-color('raised');
   }
 }
 
 // Each loop creates one class per token, for example .demo-color-accent
 @each $name, $value in t.$colors {
-  .demo-color-#{$name}::before { background: $value; }
+  .demo-color-#{$name}::before { background: f.get-color($name); }
 }
 
 @each $name, $value in t.$font-sizes {
-  .demo-size-#{$name} { font-size: $value; }
+  .demo-size-#{$name} { font-size: f.get-token('font-size', $name); }
 }
 
 @each $name, $value in t.$spacings {
-  .demo-spacing-#{$name}::before { width: $value; }
+  .demo-spacing-#{$name}::before { width: f.get-spacing($name); }
 }
 
 @each $name, $value in t.$shadows {
-  .demo-shadow-#{$name}::before { box-shadow: $value; }
+  .demo-shadow-#{$name}::before { box-shadow: f.get-token('shadow', $name); }
 }
 
 @each $name, $value in t.$radii {
-  .demo-radius-#{$name}::before { border-radius: $value; }
+  .demo-radius-#{$name}::before { border-radius: f.get-token('radius', $name); }
 }
 
 // Durations are visible when the mouse is over the block.
 @each $name, $value in t.$durations {
-  .demo-duration-#{$name}::before { transition: background $value; }
-  .demo-duration-#{$name}:hover::before { background: map.get(t.$colors, 'accent'); }
+  .demo-duration-#{$name}::before { transition: background f.get-token('duration', $name); }
+  .demo-duration-#{$name}:hover::before { background: f.get-color('accent'); }
 }

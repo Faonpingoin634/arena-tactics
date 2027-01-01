@@ -73,3 +73,17 @@ $durations: (
   'normal': 300ms,
   'slow': 600ms,
 );
+
+// Every map in one place. The key is the prefix of the CSS variable:
+// 'color' + 'accent' gives --color-accent.
+$tokens: (
+  'color': $colors,
+  'font': $fonts,
+  'font-size': $font-sizes,
+  'font-weight': $font-weights,
+  'line-height': $line-heights,
+  'spacing': $spacings,
+  'shadow': $shadows,
+  'radius': $radii,
+  'duration': $durations,
+);

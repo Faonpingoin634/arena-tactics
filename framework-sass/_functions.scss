@@ -1,0 +1,46 @@
+// Functions: how the other files read the tokens.
+// They return a CSS variable, so a theme can change the value in the browser.
+// The page must also load 'css-variables', which writes these variables.
+@use 'sass:map';
+@use 'sass:math';
+@use 'sass:meta';
+@use 'tokens' as t;
+
+// Returns the CSS variable of any token.
+// Stops the compilation if the group or the name does not exist.
+// Example: get-token('radius', 'small') gives var(--radius-small)
+@function get-token($group, $name) {
+  @if not map.has-key(t.$tokens, $group) {
+    @error 'Unknown token group "#{$group}". Available: #{map.keys(t.$tokens)}.';
+  }
+
+  $names: map.get(t.$tokens, $group);
+
+  @if not map.has-key($names, $name) {
+    @error 'Unknown #{$group} "#{$name}". Available: #{map.keys($names)}.';
+  }
+
+  @return var(--#{$group}-#{$name});
+}
+
+// Shortcut for colors.
+// Example: get-color('accent') gives var(--color-accent)
+@function get-color($name) {
+  @return get-token('color', $name);
+}
+
+// Shortcut for spacings.
+// Example: get-spacing('3') gives var(--spacing-3)
+@function get-spacing($name) {
+  @return get-token('spacing', $name);
+}
+
+// Converts pixels to rem, to follow the text size chosen in the browser.
+// Example: px-to-rem(24px) gives 1.5rem
+@function px-to-rem($pixels) {
+  @if meta.type-of($pixels) != 'number' or math.unit($pixels) != 'px' {
+    @error 'px-to-rem expects a value in px, received "#{$pixels}".';
+  }
+
+  @return math.div($pixels, 16px) * 1rem;
+}
