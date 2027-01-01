@@ -1,0 +1,61 @@
+// Demo page: it is only used to see the tokens on screen.
+@use 'sass:map';
+@use '../tokens' as t;
+
+body {
+  margin: 0;
+  padding: map.get(t.$spacings, '5');
+  background: map.get(t.$colors, 'background');
+  color: map.get(t.$colors, 'text');
+  font-family: map.get(t.$fonts, 'body');
+  line-height: map.get(t.$line-heights, 'normal');
+}
+
+.demo-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: map.get(t.$spacings, '4');
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demo-block {
+  width: 9rem;
+
+  &::before {
+    content: '';
+    display: block;
+    height: 4rem;
+    margin-bottom: map.get(t.$spacings, '2');
+    border: 1px solid map.get(t.$colors, 'field-border');
+    background: map.get(t.$colors, 'raised');
+  }
+}
+
+// Each loop creates one class per token, for example .demo-color-accent
+@each $name, $value in t.$colors {
+  .demo-color-#{$name}::before { background: $value; }
+}
+
+@each $name, $value in t.$font-sizes {
+  .demo-size-#{$name} { font-size: $value; }
+}
+
+@each $name, $value in t.$spacings {
+  .demo-spacing-#{$name}::before { width: $value; }
+}
+
+@each $name, $value in t.$shadows {
+  .demo-shadow-#{$name}::before { box-shadow: $value; }
+}
+
+@each $name, $value in t.$radii {
+  .demo-radius-#{$name}::before { border-radius: $value; }
+}
+
+// Durations are visible when the mouse is over the block.
+@each $name, $value in t.$durations {
+  .demo-duration-#{$name}::before { transition: background $value; }
+  .demo-duration-#{$name}:hover::before { background: map.get(t.$colors, 'accent'); }
+}
