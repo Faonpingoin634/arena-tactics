@@ -1,9 +1,10 @@
-// Demo page: it is only used to see the tokens on screen.
+// Demo page: it is only used to see the framework on screen.
 @use '../tokens' as t;
 @use '../functions' as f;
 @use '../mixins' as m;
 @use '../css-variables';
 @use '../grid';
+@use '../utilities';
 
 body {
   margin: 0;
