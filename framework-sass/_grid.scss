@@ -1,0 +1,51 @@
+// Responsive grid: 12 columns, based on CSS Grid.
+// Load this file once per page.
+//
+// Example: full width on a phone, half on a tablet, a third on a desktop.
+// <div class="grid">
+//   <div class="grid__item grid__item--tablet-6 grid__item--desktop-4"></div>
+// </div>
+@use 'tokens' as t;
+@use 'functions' as f;
+@use 'mixins' as m;
+
+$columns: 12;
+$container-width: 1200px;
+
+// Centers the page content and limits its width on large screens.
+.container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: f.px-to-rem($container-width);
+  margin-inline: auto;
+  padding-inline: f.get-spacing('3');
+}
+
+.grid {
+  display: grid;
+  // minmax(0, 1fr) keeps equal columns, even with long content.
+  grid-template-columns: repeat($columns, minmax(0, 1fr));
+  gap: f.get-spacing('3');
+
+  @include m.from('tablet') { gap: f.get-spacing('4'); }
+}
+
+// Phone layout: an item takes the full width by default.
+.grid__item {
+  grid-column: span $columns;
+}
+
+// Sizes for every screen: .grid__item--1 to .grid__item--12
+@for $i from 1 through $columns {
+  .grid__item--#{$i} { grid-column: span $i; }
+}
+
+// Sizes from a breakpoint: .grid__item--tablet-6, .grid__item--desktop-4...
+// They come after the sizes above, so they win on larger screens.
+@each $name, $width in t.$breakpoints {
+  @include m.from($name) {
+    @for $i from 1 through $columns {
+      .grid__item--#{$name}-#{$i} { grid-column: span $i; }
+    }
+  }
+}

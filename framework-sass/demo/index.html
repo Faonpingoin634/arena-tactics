@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SASS framework demo</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <h1>SASS framework demo</h1>
+
+  <h2>Colors</h2>
+  <ul class="demo-list">
+    <li class="demo-block demo-color-background">background</li>
+    <li class="demo-block demo-color-panel">panel</li>
+    <li class="demo-block demo-color-raised">raised</li>
+    <li class="demo-block demo-color-text">text</li>
+    <li class="demo-block demo-color-text-muted">text-muted</li>
+    <li class="demo-block demo-color-accent">accent</li>
+    <li class="demo-block demo-color-text-on-accent">text-on-accent</li>
+    <li class="demo-block demo-color-gold">gold</li>
+    <li class="demo-block demo-color-light-blue">light-blue</li>
+    <li class="demo-block demo-color-success">success</li>
+    <li class="demo-block demo-color-danger">danger</li>
+    <li class="demo-block demo-color-field-border">field-border</li>
+    <li class="demo-block demo-color-decorative-border">decorative-border</li>
+    <li class="demo-block demo-color-focus">focus</li>
+  </ul>
+
+  <h2>Font sizes</h2>
+  <p class="demo-size-small">small</p>
+  <p class="demo-size-normal">normal</p>
+  <p class="demo-size-large">large</p>
+  <p class="demo-size-heading-2">heading-2</p>
+  <p class="demo-size-heading-1">heading-1</p>
+
+  <h2>Spacings (block width)</h2>
+  <ul class="demo-list">
+    <li class="demo-block demo-spacing-0">0</li>
+    <li class="demo-block demo-spacing-1">1</li>
+    <li class="demo-block demo-spacing-2">2</li>
+    <li class="demo-block demo-spacing-3">3</li>
+    <li class="demo-block demo-spacing-4">4</li>
+    <li class="demo-block demo-spacing-5">5</li>
+    <li class="demo-block demo-spacing-6">6</li>
+  </ul>
+
+  <h2>Shadows</h2>
+  <ul class="demo-list">
+    <li class="demo-block demo-shadow-small">small</li>
+    <li class="demo-block demo-shadow-medium">medium</li>
+    <li class="demo-block demo-shadow-large">large</li>
+  </ul>
+
+  <h2>Radii</h2>
+  <ul class="demo-list">
+    <li class="demo-block demo-radius-small">small</li>
+    <li class="demo-block demo-radius-medium">medium</li>
+    <li class="demo-block demo-radius-large">large</li>
+    <li class="demo-block demo-radius-round">round</li>
+  </ul>
+
+  <h2>Durations (hover the blocks)</h2>
+  <ul class="demo-list">
+    <li class="demo-block demo-duration-fast">fast</li>
+    <li class="demo-block demo-duration-normal">normal</li>
+    <li class="demo-block demo-duration-slow">slow</li>
+  </ul>
+
+  <h2>Mixins</h2>
+  <p class="demo-breakpoint">Current layout: </p>
+  <div class="demo-surface">
+    <p>surface (panel)</p>
+    <div class="demo-surface demo-surface--raised">surface (raised)</div>
+  </div>
+  <p>
+    <button class="demo-button" type="button">
+      Press Tab to see focus-ring
+      <span class="demo-hidden">(this text is only for screen readers)</span>
+    </button>
+  </p>
+
+  <h2>Grid</h2>
+  <p>Phone: 1 per row. Tablet: 2 per row. Desktop: 4 per row.</p>
+  <div class="grid">
+    <div class="grid__item grid__item--tablet-6 grid__item--desktop-3 demo-cell">1</div>
+    <div class="grid__item grid__item--tablet-6 grid__item--desktop-3 demo-cell">2</div>
+    <div class="grid__item grid__item--tablet-6 grid__item--desktop-3 demo-cell">3</div>
+    <div class="grid__item grid__item--tablet-6 grid__item--desktop-3 demo-cell">4</div>
+  </div>
+
+  <p>Main content and sidebar, side by side on desktop only.</p>
+  <div class="grid">
+    <div class="grid__item grid__item--desktop-8 demo-cell">main</div>
+    <div class="grid__item grid__item--desktop-4 demo-cell">sidebar</div>
+  </div>
+
+  <h2>Utilities</h2>
+  <p class="u-color-gold u-font-size-large u-text-center">gold, large and centered text</p>
+  <p class="u-color-text-muted u-margin-bottom-5">muted text with a large margin below</p>
+  <p class="u-hidden-from-tablet">Visible on a phone only.</p>
+  <p class="u-hidden-below-tablet">Visible on a tablet and a desktop.</p>
+  <p class="u-lines-2">This long text shows how a text is cut when there is not enough room for it. This long text shows how a text is cut when there is not enough room for it. This long text shows how a text is cut when there is not enough room for it. This long text shows how a text is cut when there is not enough room for it. This long text shows how a text is cut when there is not enough room for it. This long text shows how a text is cut when there is not enough room for it.</p>
+</body>
+</html>

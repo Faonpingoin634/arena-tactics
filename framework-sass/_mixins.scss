@@ -1,0 +1,77 @@
+// Mixins: groups of CSS rules to reuse in the components.
+// This file writes no CSS until a mixin is included.
+@use 'sass:map';
+@use 'tokens' as t;
+@use 'functions' as f;
+
+// Returns the width of a breakpoint, or stops the compilation if it is unknown.
+@function get-breakpoint($name) {
+  @if not map.has-key(t.$breakpoints, $name) {
+    @error 'Unknown breakpoint "#{$name}". Available: #{map.keys(t.$breakpoints)}.';
+  }
+
+  @return map.get(t.$breakpoints, $name);
+}
+
+// Applies the styles from this breakpoint and above.
+// Write the phone styles first, then use this mixin for larger screens.
+// Example: @include from('tablet') { display: flex; }
+@mixin from($breakpoint) {
+  @media (min-width: get-breakpoint($breakpoint)) {
+    @content;
+  }
+}
+
+// Applies the styles only below this breakpoint.
+// The 0.02px gap avoids an overlap with from() at the exact width.
+// Example: @include below('tablet') { display: none; }
+@mixin below($breakpoint) {
+  @media (max-width: get-breakpoint($breakpoint) - 0.02px) {
+    @content;
+  }
+}
+
+// Draws the 3px outline of the active element, for keyboard users.
+// Example: .button { @include focus-ring; }
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 3px solid f.get-color('focus');
+    outline-offset: 2px;
+  }
+}
+
+// Hides an element on screen but keeps it for screen readers.
+// Example: .button__label { @include visually-hidden; }
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Animates one or more properties.
+// No animation if the user asked their system to reduce motion.
+// Example: @include transition('fast', background-color, color);
+@mixin transition($duration, $properties...) {
+  transition-property: $properties;
+  transition-duration: f.get-token('duration', $duration);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 0s;
+  }
+}
+
+// Gives the look of a block placed on the page background.
+// The color is 'panel' by default, or 'raised' for a block above a panel.
+// Example: @include surface('raised');
+@mixin surface($color: 'panel') {
+  border: 1px solid f.get-color('decorative-border');
+  border-radius: f.get-token('radius', 'medium');
+  background-color: f.get-color($color);
+  color: f.get-color('text');
+}

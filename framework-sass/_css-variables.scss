@@ -1,0 +1,13 @@
+// Writes every token as a CSS variable, for example --color-accent.
+// Load this file once per page.
+@use 'sass:meta';
+@use 'tokens' as t;
+
+:root {
+  @each $group, $names in t.$tokens {
+    @each $name, $value in $names {
+      // meta.inspect keeps the quotes around font names.
+      --#{$group}-#{$name}: #{meta.inspect($value)};
+    }
+  }
+}

@@ -1,0 +1,61 @@
+// Utility classes: each class does only one thing.
+// Use them for small adjustments. A repeated group of them should be a component.
+// !important is used on purpose: a utility must always win over a component.
+// Load this file once per page.
+@use 'tokens' as t;
+@use 'functions' as f;
+@use 'mixins' as m;
+
+// Only the colors made for text. Backgrounds and borders are excluded.
+$text-colors: 'text', 'text-muted', 'accent', 'gold', 'light-blue', 'success', 'danger';
+$max-lines: 3;
+
+// Spacings: .u-margin-top-3, .u-margin-bottom-3, .u-padding-3...
+@each $property in ('margin-top', 'margin-bottom', 'padding') {
+  @each $name, $value in t.$spacings {
+    .u-#{$property}-#{$name} { #{$property}: f.get-spacing($name) !important; }
+  }
+}
+
+// Text colors: .u-color-gold, .u-color-danger...
+// Never give information with the color only: add a sign or a word.
+@each $name in $text-colors {
+  .u-color-#{$name} { color: f.get-color($name) !important; }
+}
+
+// Font sizes: .u-font-size-small, .u-font-size-heading-1...
+@each $name, $value in t.$font-sizes {
+  .u-font-size-#{$name} { font-size: f.get-token('font-size', $name) !important; }
+}
+
+// Text alignment: .u-text-start, .u-text-center, .u-text-end
+@each $side in (start, center, end) {
+  .u-text-#{$side} { text-align: $side !important; }
+}
+
+// Cuts a long text after 1, 2 or 3 lines: .u-lines-1, .u-lines-2, .u-lines-3
+@for $i from 1 through $max-lines {
+  .u-lines-#{$i} {
+    display: -webkit-box;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: $i;
+  }
+}
+
+// Visibility by screen size: .u-hidden-below-tablet, .u-hidden-from-desktop...
+@each $name, $width in t.$breakpoints {
+  .u-hidden-below-#{$name} {
+    @include m.below($name) { display: none !important; }
+  }
+
+  .u-hidden-from-#{$name} {
+    @include m.from($name) { display: none !important; }
+  }
+}
+
+// Text for screen readers only.
+.u-visually-hidden {
+  @include m.visually-hidden;
+}
